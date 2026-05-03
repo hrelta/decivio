@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decivio – Smart Decision Helper</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== TOGGLE BAR ===== -->
+  <div class="toggle-bar">
+    <!-- Theme Toggle -->
+    <div class="toggle-group" id="themeToggle">
+      <button class="toggle-btn active" data-value="light" onclick="setTheme('light')">🌞</button>
+      <button class="toggle-btn" data-value="dark" onclick="setTheme('dark')">🌙</button>
+    </div>
+
+    <!-- Divider -->
+    <div class="toggle-divider"></div>
+
+    <!-- Mode Toggle -->
+    <div class="toggle-group" id="modeToggle">
+      <button class="toggle-btn active" data-value="gentle" onclick="setMode('gentle')">🌸</button>
+      <button class="toggle-btn" data-value="brutal" onclick="setMode('brutal')">🔥</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CARD ===== -->
+  <main class="page-wrapper">
+    <div class="card fade-in">
+
+      <!-- Header -->
+      <div class="card-header">
+        <h1 class="logo">Decivio</h1>
+        <p class="subtitle">Not sure what to do? Let Decivio help you.</p>
+      </div>
+
+      <!-- Mode Badge -->
+      <div class="mode-badge" id="modeBadge">🌸 Gentle Mode</div>
+
+      <!-- Textarea -->
+      <div class="input-group">
+        <textarea
+          id="questionInput"
+          class="question-input"
+          placeholder="What's on your mind? Type your question here..."
+          rows="3"
+          maxlength="300"
+        ></textarea>
+        <div class="char-count"><span id="charCount">0</span>/300</div>
+        <p class="error-msg" id="errorMsg">Tell me what you're thinking first.</p>
+      </div>
+
+      <!-- Quick Options -->
+      <div class="quick-options">
+        <p class="quick-label">Quick options:</p>
+        <div class="quick-buttons">
+          <button class="quick-btn" onclick="fillQuestion('Should I text them?')">💬 Should I text them?</button>
+          <button class="quick-btn" onclick="fillQuestion('Should I go out today?')">🌤️ Should I go out today?</button>
+          <button class="quick-btn" onclick="fillQuestion('Should I study or rest?')">📚 Should I study or rest?</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="submitDecision('help')">
+          <span>✨ Help Me Choose</span>
+        </button>
+        <button class="btn btn-secondary" onclick="submitDecision('cant')">
+          <span>😵 I Can't Decide</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+     <p><span class="footer-brand">Decivio</span> © 2025 · Clarity in One Click · by Hrelta</p>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

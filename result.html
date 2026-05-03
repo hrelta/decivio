@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decivio – Your Decision</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== TOGGLE BAR ===== -->
+  <div class="toggle-bar">
+    <!-- Theme Toggle -->
+    <div class="toggle-group" id="themeToggle">
+      <button class="toggle-btn active" data-value="light" onclick="setTheme('light')">🌞</button>
+      <button class="toggle-btn" data-value="dark" onclick="setTheme('dark')">🌙</button>
+    </div>
+
+    <!-- Divider -->
+    <div class="toggle-divider"></div>
+
+    <!-- Mode Toggle -->
+    <div class="toggle-group" id="modeToggle">
+      <button class="toggle-btn active" data-value="gentle" onclick="setMode('gentle')">🌸</button>
+      <button class="toggle-btn" data-value="brutal" onclick="setMode('brutal')">🔥</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CARD ===== -->
+  <main class="page-wrapper">
+    <div class="card fade-in">
+
+      <!-- Header -->
+      <div class="card-header">
+        <h1 class="logo">Decivio</h1>
+        <p class="subtitle">Here's what I think...</p>
+      </div>
+
+      <!-- Mode Badge -->
+      <div class="mode-badge" id="modeBadge">🌸 Gentle Mode</div>
+
+      <!-- User Question Display -->
+      <div class="question-display">
+        <p class="question-label">Your question:</p>
+        <p class="question-text" id="questionDisplay">Loading...</p>
+      </div>
+
+      <!-- Result Box -->
+      <div class="result-box result-animate" id="resultBox">
+        <div class="result-icon" id="resultIcon">✨</div>
+        <p class="result-text" id="resultText">Generating your decision...</p>
+      </div>
+
+      <!-- Confidence Bar -->
+      <div class="confidence-section">
+        <div class="confidence-header">
+          <span class="confidence-label">Confidence</span>
+          <span class="confidence-value" id="confidenceValue">0%</span>
+        </div>
+        <div class="confidence-bar-track">
+          <div class="confidence-bar-fill" id="confidenceBar"></div>
+        </div>
+        <p class="confidence-note" id="confidenceNote">Calculating...</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="tryAgain()">
+          <span>🔄 Try Again</span>
+        </button>
+        <button class="btn btn-primary" onclick="acceptResult()">
+          <span>✅ I'll Go With This</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+     <p><span class="footer-brand">Decivio</span> © 2025 · Clarity in One Click · by Hrelta</p>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

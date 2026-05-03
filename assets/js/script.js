@@ -1,22 +1,13 @@
-/* ================================================
-   DECIVIO — script.js (FINAL v2)
-   Decision logic, toggle system, localStorage
-   + extractChoices: pilih antara dua opsi eksplisit
-   ================================================ */
-
-/* ===== STATE ===== */
 const state = {
   theme: localStorage.getItem('decivio_theme') || 'light',
   mode:  localStorage.getItem('decivio_mode')  || 'gentle',
 };
 
-/* ===== INIT ===== */
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(state.theme);
   updateToggles();
   updateModeBadge();
 
-  // Character counter (index.html only)
   const input = document.getElementById('questionInput');
   if (input) {
     input.addEventListener('input', () => {
@@ -26,15 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Result page
   if (document.getElementById('resultText')) {
     loadResult();
   }
 });
 
-/* ================================================
-   THEME
-   ================================================ */
 function setTheme(value) {
   state.theme = value;
   localStorage.setItem('decivio_theme', value);
@@ -46,9 +33,6 @@ function applyTheme(value) {
   document.documentElement.setAttribute('data-theme', value);
 }
 
-/* ================================================
-   MODE
-   ================================================ */
 function setMode(value) {
   state.mode = value;
   localStorage.setItem('decivio_mode', value);
@@ -68,9 +52,6 @@ function updateModeBadge() {
   }
 }
 
-/* ================================================
-   TOGGLE UI
-   ================================================ */
 function updateToggles() {
   document.querySelectorAll('#themeToggle .toggle-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.value === state.theme);
@@ -80,9 +61,6 @@ function updateToggles() {
   });
 }
 
-/* ================================================
-   INPUT HELPERS
-   ================================================ */
 function fillQuestion(text) {
   const input = document.getElementById('questionInput');
   if (!input) return;
@@ -105,9 +83,6 @@ function hideError() {
   if (err) err.classList.remove('visible');
 }
 
-/* ================================================
-   SUBMIT
-   ================================================ */
 function submitDecision(type) {
   const input = document.getElementById('questionInput');
   if (!input) return;
@@ -133,44 +108,31 @@ function submitDecision(type) {
   }
 }
 
-/* ================================================
-   EXTRACT CHOICES
-   Deteksi dua pilihan eksplisit dari kalimat
-   Contoh: "noodles or pizza", "study atau rest"
-   ================================================ */
 function extractChoices(question) {
   const q = question.trim();
-
-  // Pola: "better X or Y", "should I X or Y", "X or Y", "X atau Y"
   const patterns = [
     /(?:better|should i|antara)?\s*(.+?)\s+or\s+(.+?)(?:\?|$)/i,
     /(?:better|should i|antara)?\s*(.+?)\s+atau\s+(.+?)(?:\?|$)/i,
   ];
-
   for (const pattern of patterns) {
     const match = q.match(pattern);
     if (match) {
       const a = match[1].replace(/^(i eat|i drink|i buy|i get|i have|eat|drink|buy|get)\s+/i, '').trim();
       const b = match[2].replace(/^(i eat|i drink|i buy|i get|i have|eat|drink|buy|get)\s+/i, '').trim();
-      if (a && b && a.length < 40 && b.length < 40) {
-        return { a, b };
-      }
+      if (a && b && a.length < 40 && b.length < 40) return { a, b };
     }
   }
   return null;
 }
 
-/* ================================================
-   DECISION ENGINE
-   ================================================ */
 const keywords = {
-  text:    ['text', 'message', 'call', 'reply', 'dm', 'chat', 'reach out'],
-  go:      ['go out', 'leave', 'outside', 'hangout', 'meet', 'event', 'party', 'plan'],
-  study:   ['study', 'work', 'productive', 'focus', 'grind', 'homework', 'revision'],
-  rest:    ['rest', 'sleep', 'nap', 'relax', 'chill', 'lazy', 'tired'],
-  food:    ['eat', 'food', 'cook', 'order', 'restaurant', 'meal', 'hungry', 'noodle', 'bread', 'rice', 'drink', 'pizza', 'burger', 'coffee', 'tea'],
-  buy:     ['buy', 'purchase', 'spend', 'invest', 'shop', 'afford'],
-  quit:    ['quit', 'resign', 'stop', 'end', 'give up', 'leave job'],
+  text:  ['text', 'message', 'call', 'reply', 'dm', 'chat', 'reach out'],
+  go:    ['go out', 'leave', 'outside', 'hangout', 'meet', 'event', 'party', 'plan'],
+  study: ['study', 'work', 'productive', 'focus', 'grind', 'homework', 'revision'],
+  rest:  ['rest', 'sleep', 'nap', 'relax', 'chill', 'lazy', 'tired'],
+  food:  ['eat', 'food', 'cook', 'order', 'restaurant', 'meal', 'hungry', 'noodle', 'bread', 'rice', 'drink', 'pizza', 'burger', 'coffee', 'tea'],
+  buy:   ['buy', 'purchase', 'spend', 'invest', 'shop', 'afford'],
+  quit:  ['quit', 'resign', 'stop', 'end', 'give up', 'leave job'],
 };
 
 function detectKeyword(question) {
@@ -182,8 +144,6 @@ function detectKeyword(question) {
 }
 
 const responses = {
-
-  /* ---- GENTLE + HELP ---- */
   gentle_help: {
     text: [
       { icon: '💌', text: "Reach out. A message takes seconds, but it might mean the world to them. You've been thinking about it — that's reason enough." },
@@ -219,8 +179,6 @@ const responses = {
       { icon: '💫', text: "You already have a sense of what to do — you just need a little permission. So here it is: go ahead." },
     ],
   },
-
-  /* ---- GENTLE + CANT ---- */
   gentle_cant: {
     text: [
       { icon: '💌', text: "You've been thinking about reaching out for a reason. That reason is enough. Go ahead — gently, kindly." },
@@ -256,8 +214,6 @@ const responses = {
       { icon: '✨', text: "Whatever you choose, do it with full heart. Commitment is more powerful than the 'perfect' decision." },
     ],
   },
-
-  /* ---- BRUTAL + HELP ---- */
   brutal_help: {
     text: [
       { icon: '📱', text: "Just text them. The worst that happens is they don't reply — and you'll survive that. Stop overthinking it." },
@@ -293,8 +249,6 @@ const responses = {
       { icon: '🎯', text: "Every second you spend overthinking is a second you're not living. Pick something. Go." },
     ],
   },
-
-  /* ---- BRUTAL + CANT ---- */
   brutal_cant: {
     text: [
       { icon: '📱', text: "Text them. The longer you wait, the more awkward it gets. Rip the bandaid." },
@@ -349,52 +303,35 @@ const confidenceNotes = {
   ],
 };
 
-/* ================================================
-   GENERATE DECISION
-   ================================================ */
 function generateDecision() {
-  const question = localStorage.getItem('decivio_question') || '';
-  const type     = localStorage.getItem('decivio_type')     || 'help';
-  const mode     = localStorage.getItem('decivio_mode')     || 'gentle';
-
+  const question   = localStorage.getItem('decivio_question') || '';
+  const type       = localStorage.getItem('decivio_type')     || 'help';
+  const mode       = localStorage.getItem('decivio_mode')     || 'gentle';
   const confidence = Math.floor(Math.random() * 51) + 50;
   const notes      = confidenceNotes[mode];
   const note       = notes[Math.floor(Math.random() * notes.length)];
 
-  // Cek dulu apakah ada dua pilihan eksplisit (X or Y)
   const choices = extractChoices(question);
   if (choices) {
     const picked    = Math.random() < 0.5 ? choices.a : choices.b;
     const pickedCap = picked.charAt(0).toUpperCase() + picked.slice(1);
-
-    let icon, text;
-    if (mode === 'gentle') {
-      icon = '🌸';
-      text = `Go with ${picked}. Sometimes the simplest choice is the right one — and your gut already knew it.`;
-    } else {
-      icon = '🔥';
-      text = `${pickedCap}. Done. Stop overthinking it and just go.`;
-    }
+    const icon = mode === 'gentle' ? '🌸' : '🔥';
+    const text = mode === 'gentle'
+      ? `Go with ${picked}. Sometimes the simplest choice is the right one — and your gut already knew it.`
+      : `${pickedCap}. Done. Stop overthinking it and just go.`;
     return { response: { icon, text }, confidence, note };
   }
 
-  // Fallback ke keyword detection
   const keyword  = detectKeyword(question);
-  const poolKey  = `${mode}_${type}`;
-  const pool     = responses[poolKey] || responses['gentle_help'];
+  const pool     = responses[`${mode}_${type}`] || responses['gentle_help'];
   const category = pool[keyword] || pool['general'];
   const response = category[Math.floor(Math.random() * category.length)];
 
   return { response, confidence, note };
 }
 
-/* ================================================
-   RESULT PAGE
-   ================================================ */
 function loadResult() {
   const question = localStorage.getItem('decivio_question');
-
-  // Guard: kalau ga ada data, balik ke index
   if (!question) {
     window.location.href = 'index.html';
     return;
@@ -414,7 +351,6 @@ function loadResult() {
     const bar    = document.getElementById('confidenceBar');
     const value  = document.getElementById('confidenceValue');
     const noteEl = document.getElementById('confidenceNote');
-
     if (bar)    bar.style.width = `${confidence}%`;
     if (value)  animateCount(value, 0, confidence, 900);
     if (noteEl) noteEl.textContent = note;
@@ -433,9 +369,6 @@ function animateCount(el, from, to, duration) {
   requestAnimationFrame(update);
 }
 
-/* ================================================
-   RESULT ACTIONS
-   ================================================ */
 function tryAgain() {
   const resultBox = document.getElementById('resultBox');
   if (resultBox) {
@@ -443,19 +376,16 @@ function tryAgain() {
     void resultBox.offsetWidth;
     resultBox.classList.add('result-animate');
   }
-
   const bar   = document.getElementById('confidenceBar');
   const value = document.getElementById('confidenceValue');
   if (bar)   bar.style.width = '0%';
   if (value) value.textContent = '0%';
-
   setTimeout(() => loadResult(), 100);
 }
 
 function acceptResult() {
   localStorage.removeItem('decivio_question');
   localStorage.removeItem('decivio_type');
-
   const card = document.querySelector('.card');
   if (card) {
     card.classList.add('fade-out');

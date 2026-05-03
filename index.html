@@ -9,38 +9,28 @@
 </head>
 <body>
 
-  <!-- ===== TOGGLE BAR ===== -->
   <div class="toggle-bar">
-    <!-- Theme Toggle -->
     <div class="toggle-group" id="themeToggle">
       <button class="toggle-btn active" data-value="light" onclick="setTheme('light')">🌞</button>
       <button class="toggle-btn" data-value="dark" onclick="setTheme('dark')">🌙</button>
     </div>
-
-    <!-- Divider -->
     <div class="toggle-divider"></div>
-
-    <!-- Mode Toggle -->
     <div class="toggle-group" id="modeToggle">
       <button class="toggle-btn active" data-value="gentle" onclick="setMode('gentle')">🌸</button>
       <button class="toggle-btn" data-value="brutal" onclick="setMode('brutal')">🔥</button>
     </div>
   </div>
 
-  <!-- ===== MAIN CARD ===== -->
   <main class="page-wrapper">
     <div class="card fade-in">
 
-      <!-- Header -->
       <div class="card-header">
         <h1 class="logo">Decivio</h1>
         <p class="subtitle">Not sure what to do? Let Decivio help you.</p>
       </div>
 
-      <!-- Mode Badge -->
       <div class="mode-badge" id="modeBadge">🌸 Gentle Mode</div>
 
-      <!-- Textarea -->
       <div class="input-group">
         <textarea
           id="questionInput"
@@ -53,7 +43,6 @@
         <p class="error-msg" id="errorMsg">Tell me what you're thinking first.</p>
       </div>
 
-      <!-- Quick Options -->
       <div class="quick-options">
         <p class="quick-label">Quick options:</p>
         <div class="quick-buttons">
@@ -63,7 +52,6 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
       <div class="action-buttons">
         <button class="btn btn-primary" onclick="submitDecision('help')">
           <span>✨ Help Me Choose</span>
@@ -76,9 +64,8 @@
     </div>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-     <p><span class="footer-brand">Decivio</span> © 2025 · Clarity in One Click · by Hrelta</p>
+    <p><span class="footer-brand">Decivio</span> © 2025 · Clarity in One Click · by Hrelta</p>
   </footer>
 
   <script src="assets/js/script.js"></script>

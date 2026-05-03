@@ -1,123 +1,82 @@
-/* ================================================
-   DECIVIO — style.css
-   Soft pastel aesthetic, light/dark mode, responsive
-   ================================================ */
-
-/* ===== GOOGLE FONTS ===== */
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-/* ===== CSS VARIABLES ===== */
 :root {
-  /* Light Mode Colors */
-  --bg-color:         #FFF5F7;
-  --bg-secondary:     #FFF0F3;
-  --card-bg:          #FFFFFF;
-  --card-border:      #FAD4DC;
-  --card-shadow:      rgba(250, 180, 195, 0.25);
-
-  --text-primary:     #2D2D2D;
-  --text-secondary:   #7A7A8C;
-  --text-muted:       #ADADBC;
-
-  --pink:             #FADADD;
-  --pink-dark:        #F5B8C4;
-  --pink-btn:         #F0A0B4;
-  --blue:             #AFCBFF;
-  --blue-dark:        #88AAEE;
-  --blue-btn:         #7099DD;
-
-  --btn-primary-bg:   #F0A0B4;
-  --btn-primary-text: #FFFFFF;
-  --btn-primary-hover:#E8889E;
-
-  --btn-secondary-bg: #EEF4FF;
-  --btn-secondary-text:#5577BB;
+  --bg-color:           #FFF5F7;
+  --card-bg:            #FFFFFF;
+  --card-border:        #FAD4DC;
+  --card-shadow:        rgba(250, 180, 195, 0.25);
+  --text-primary:       #2D2D2D;
+  --text-secondary:     #7A7A8C;
+  --text-muted:         #ADADBC;
+  --pink:               #FADADD;
+  --pink-dark:          #F5B8C4;
+  --blue:               #AFCBFF;
+  --btn-primary-bg:     #F0A0B4;
+  --btn-primary-text:   #FFFFFF;
+  --btn-primary-hover:  #E8889E;
+  --btn-secondary-bg:   #EEF4FF;
+  --btn-secondary-text: #5577BB;
   --btn-secondary-hover:#DDEAFF;
-
-  --toggle-bg:        #F7E8EC;
-  --toggle-active-bg: #F0A0B4;
-  --toggle-active-text:#FFFFFF;
-  --toggle-text:      #A0809A;
-
-  --input-bg:         #FFFAFB;
-  --input-border:     #FAD4DC;
-  --input-focus:      #F0A0B4;
-
-  --quick-btn-bg:     #FFF0F3;
-  --quick-btn-border: #FAD4DC;
-  --quick-btn-hover:  #FAD4DC;
-
-  --result-bg:        #FFF5F7;
-  --result-border:    #FAD4DC;
-
-  --confidence-track: #FAE8EC;
-  --confidence-fill:  linear-gradient(90deg, #F0A0B4, #AFCBFF);
-
-  --badge-gentle-bg:  #FFF0F3;
-  --badge-gentle-text:#C07080;
-  --badge-brutal-bg:  #FFF5EC;
-  --badge-brutal-text:#C07030;
-
-  --error-color:      #E05070;
-  --divider-color:    #FAD4DC;
+  --toggle-bg:          #F7E8EC;
+  --toggle-active-bg:   #F0A0B4;
+  --toggle-active-text: #FFFFFF;
+  --toggle-text:        #A0809A;
+  --input-bg:           #FFFAFB;
+  --input-border:       #FAD4DC;
+  --input-focus:        #F0A0B4;
+  --quick-btn-bg:       #FFF0F3;
+  --quick-btn-border:   #FAD4DC;
+  --quick-btn-hover:    #FAD4DC;
+  --result-bg:          #FFF5F7;
+  --result-border:      #FAD4DC;
+  --confidence-track:   #FAE8EC;
+  --confidence-fill:    linear-gradient(90deg, #F0A0B4, #AFCBFF);
+  --badge-gentle-bg:    #FFF0F3;
+  --badge-gentle-text:  #C07080;
+  --badge-brutal-bg:    #FFF5EC;
+  --badge-brutal-text:  #C07030;
+  --error-color:        #E05070;
+  --divider-color:      #FAD4DC;
 }
 
-/* ===== DARK MODE VARIABLES ===== */
 [data-theme="dark"] {
-  --bg-color:         #1A1A2E;
-  --bg-secondary:     #16213E;
-  --card-bg:          #1F2A3C;
-  --card-border:      #2E3F5C;
-  --card-shadow:      rgba(0, 0, 0, 0.35);
-
-  --text-primary:     #EEE8F0;
-  --text-secondary:   #9A90A8;
-  --text-muted:       #605870;
-
-  --pink:             #7A4A58;
-  --pink-dark:        #9A6070;
-  --pink-btn:         #C07888;
-  --blue:             #4A6A9A;
-  --blue-dark:        #6080B0;
-  --blue-btn:         #5577BB;
-
-  --btn-primary-bg:   #C07888;
-  --btn-primary-text: #FFFFFF;
-  --btn-primary-hover:#B06070;
-
-  --btn-secondary-bg: #253348;
-  --btn-secondary-text:#8AAAD8;
+  --bg-color:           #1A1A2E;
+  --card-bg:            #1F2A3C;
+  --card-border:        #2E3F5C;
+  --card-shadow:        rgba(0, 0, 0, 0.35);
+  --text-primary:       #EEE8F0;
+  --text-secondary:     #9A90A8;
+  --text-muted:         #605870;
+  --pink:               #7A4A58;
+  --blue:               #4A6A9A;
+  --btn-primary-bg:     #C07888;
+  --btn-primary-text:   #FFFFFF;
+  --btn-primary-hover:  #B06070;
+  --btn-secondary-bg:   #253348;
+  --btn-secondary-text: #8AAAD8;
   --btn-secondary-hover:#2E3F5C;
-
-  --toggle-bg:        #253348;
-  --toggle-active-bg: #C07888;
-  --toggle-active-text:#FFFFFF;
-  --toggle-text:      #7A6888;
-
-  --input-bg:         #253348;
-  --input-border:     #2E3F5C;
-  --input-focus:      #C07888;
-
-  --quick-btn-bg:     #253348;
-  --quick-btn-border: #2E3F5C;
-  --quick-btn-hover:  #2E3F5C;
-
-  --result-bg:        #253348;
-  --result-border:    #2E3F5C;
-
-  --confidence-track: #2E3F5C;
-  --confidence-fill:  linear-gradient(90deg, #C07888, #5577BB);
-
-  --badge-gentle-bg:  #2A2038;
-  --badge-gentle-text:#C090A8;
-  --badge-brutal-bg:  #2A2018;
-  --badge-brutal-text:#C09050;
-
-  --error-color:      #E07888;
-  --divider-color:    #2E3F5C;
+  --toggle-bg:          #253348;
+  --toggle-active-bg:   #C07888;
+  --toggle-active-text: #FFFFFF;
+  --toggle-text:        #7A6888;
+  --input-bg:           #253348;
+  --input-border:       #2E3F5C;
+  --input-focus:        #C07888;
+  --quick-btn-bg:       #253348;
+  --quick-btn-border:   #2E3F5C;
+  --quick-btn-hover:    #2E3F5C;
+  --result-bg:          #253348;
+  --result-border:      #2E3F5C;
+  --confidence-track:   #2E3F5C;
+  --confidence-fill:    linear-gradient(90deg, #C07888, #5577BB);
+  --badge-gentle-bg:    #2A2038;
+  --badge-gentle-text:  #C090A8;
+  --badge-brutal-bg:    #2A2018;
+  --badge-brutal-text:  #C09050;
+  --error-color:        #E07888;
+  --divider-color:      #2E3F5C;
 }
 
-/* ===== RESET & BASE ===== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -142,14 +101,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Background decorative blobs */
 body::before,
 body::after {
   content: '';
   position: fixed;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.4;
+  opacity: 0.5;
   pointer-events: none;
   z-index: 0;
   transition: opacity 0.3s ease;
@@ -171,7 +129,6 @@ body::after {
   left: -150px;
 }
 
-/* ===== TOGGLE BAR ===== */
 .toggle-bar {
   position: fixed;
   top: 12px;
@@ -223,7 +180,6 @@ body::after {
   margin: 0 4px;
 }
 
-/* ===== PAGE WRAPPER ===== */
 .page-wrapper {
   width: 100%;
   max-width: 560px;
@@ -231,38 +187,35 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 0 0;
+  padding: 56px 0 0;
   position: relative;
   z-index: 1;
 }
 
-/* ===== CARD ===== */
 .card {
   width: 100%;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 24px;
-  padding: 24px 28px;
+  padding: 28px 32px;
   box-shadow: 0 8px 40px var(--card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
-/* ===== CARD HEADER ===== */
 .card-header {
   text-align: center;
-  margin-bottom: -4px;
 }
 
 .logo {
   font-family: 'DM Serif Display', serif;
-  font-size: 2.2rem;
+  font-size: 2.6rem;
   color: var(--text-primary);
   letter-spacing: -0.5px;
   line-height: 1;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
@@ -272,7 +225,6 @@ body::after {
   line-height: 1.5;
 }
 
-/* ===== MODE BADGE ===== */
 .mode-badge {
   display: inline-flex;
   align-items: center;
@@ -292,7 +244,6 @@ body::after {
   color: var(--badge-brutal-text);
 }
 
-/* ===== INPUT GROUP ===== */
 .input-group {
   position: relative;
   display: flex;
@@ -304,7 +255,7 @@ body::after {
   width: 100%;
   background: var(--input-bg);
   border: 1.5px solid var(--input-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 12px 16px;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.95rem;
@@ -352,11 +303,10 @@ body::after {
   75%       { transform: translateX(6px); }
 }
 
-/* ===== QUICK OPTIONS ===== */
 .quick-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .quick-label {
@@ -370,7 +320,7 @@ body::after {
 .quick-buttons {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .quick-btn {
@@ -398,11 +348,10 @@ body::after {
   transform: translateX(2px) scale(0.99);
 }
 
-/* ===== ACTION BUTTONS ===== */
 .action-buttons {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .btn {
@@ -436,7 +385,6 @@ body::after {
 
 .btn-primary:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(240, 160, 180, 0.3);
 }
 
 .btn-secondary {
@@ -453,7 +401,6 @@ body::after {
   transform: translateY(0);
 }
 
-/* ===== RESULT PAGE — Question Display ===== */
 .question-display {
   background: var(--result-bg);
   border: 1.5px solid var(--result-border);
@@ -477,12 +424,11 @@ body::after {
   line-height: 1.5;
 }
 
-/* ===== RESULT BOX ===== */
 .result-box {
   background: var(--result-bg);
   border: 1.5px solid var(--result-border);
   border-radius: 20px;
-  padding: 28px 24px;
+  padding: 24px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -496,29 +442,21 @@ body::after {
 }
 
 .result-text {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.7;
 }
 
-/* Result animation */
 .result-animate {
   animation: resultReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 @keyframes resultReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.92) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* ===== CONFIDENCE SECTION ===== */
 .confidence-section {
   display: flex;
   flex-direction: column;
@@ -569,48 +507,45 @@ body::after {
   font-style: italic;
 }
 
-/* ===== ANIMATIONS ===== */
+.footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2px;
+  margin-top: auto;
+}
 
-/* Fade in on page load */
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 .fade-in {
   animation: fadeIn 0.5s ease both;
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Page exit */
 .fade-out {
   animation: fadeOut 0.3s ease both;
 }
 
 @keyframes fadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-12px); }
 }
 
-/* ===== RESPONSIVE — Tablet ===== */
 @media (min-width: 480px) {
   .card {
-    padding: 40px 36px;
-  }
-
-  .logo {
-    font-size: 3rem;
+    padding: 32px 36px;
   }
 
   .quick-buttons {
@@ -624,7 +559,7 @@ body::after {
   }
 
   .quick-btn:hover {
-    transform: translateY(-2px) translateX(0);
+    transform: translateY(-2px);
   }
 
   .action-buttons {
@@ -632,59 +567,17 @@ body::after {
   }
 }
 
-/* ===== RESPONSIVE — Desktop ===== */
 @media (min-width: 768px) {
-  .page-wrapper {
-    padding: 80px 0 60px;
-  }
-
   .card {
-    padding: 44px 40px;
-    gap: 28px;
+    padding: 36px 40px;
+    gap: 18px;
   }
 
   .logo {
-    font-size: 3.2rem;
-  }
-
-  .question-input {
-    font-size: 1rem;
-  }
-
-  .result-text {
-    font-size: 1.15rem;
+    font-size: 3rem;
   }
 }
 
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-color);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--card-border);
-  border-radius: 50px;
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  text-align: center;
-  padding: 10px 16px 14px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.2px;
-  margin-top: auto;
-}
-
-.footer-brand {
-  font-family: 'DM Serif Display', serif;
-  color: var(--text-secondary);
-  font-style: italic;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 50px; }
